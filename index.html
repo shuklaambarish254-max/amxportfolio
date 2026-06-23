@@ -1,0 +1,614 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ambarish Shukla | BCA Student & MERN Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 18%),
+                  radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.08), transparent 25%),
+                  #02040a;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: rgba(124, 58, 237, 0.9);
+      color: #f8fafc;
+    }
+
+    nav {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      position: fixed;
+      top: 0;
+      background: rgba(6, 9, 19, 0.96);
+      backdrop-filter: blur(18px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    nav h2 {
+      color: #c4b5fd;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #e2e8f0;
+      text-decoration: none;
+      transition: 0.25s ease;
+    }
+
+    nav ul li a:hover {
+      color: #7dd3fc;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 140px 8% 100px;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .hero-text h1 {
+      font-size: 56px;
+      line-height: 1.05;
+      color: #f8fafc;
+    }
+
+    .hero-text h1 span {
+      color: #8b5cf6;
+    }
+
+    .typing {
+      margin-top: 18px;
+      font-size: 24px;
+      color: #38bdf8;
+      height: 44px;
+    }
+
+    .hero-text p {
+      margin-top: 24px;
+      color: #cbd5e1;
+      line-height: 1.8;
+      max-width: 700px;
+      font-size: 18px;
+    }
+
+    .contact-info {
+      margin-top: 24px;
+      display: inline-flex;
+      flex-direction: column;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 16px;
+    }
+
+    .contact-info a,
+    .contact a {
+      color: #f8fafc;
+      text-decoration: none;
+    }
+
+    .btns {
+      margin-top: 34px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border: none;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      color: #f8fafc;
+      box-shadow: 0 18px 40px rgba(124, 58, 237, 0.18);
+    }
+
+    .primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 25px 55px rgba(124, 58, 237, 0.28);
+    }
+
+    .secondary {
+      border: 1px solid rgba(56, 189, 248, 0.8);
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .secondary:hover {
+      background: rgba(56, 189, 248, 0.16);
+      color: #f8fafc;
+    }
+
+    .hero-img {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      min-width: 300px;
+    }
+
+    .hero-img img {
+      width: 350px;
+      height: 350px;
+      max-width: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 50%;
+      border: 6px solid rgba(124, 58, 237, 0.9);
+      box-shadow: 0 24px 70px rgba(124, 58, 237, 0.32);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      font-size: 42px;
+      margin-bottom: 50px;
+      color: #a855f7;
+      text-align: center;
+      text-shadow: 0 0 14px rgba(124, 58, 237, 0.14);
+    }
+
+    .about-content,
+    .education-content,
+    .certification-content {
+      max-width: 980px;
+      margin: auto;
+      color: #cbd5e1;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    .about-content p,
+    .education-content p,
+    .certification-content p {
+      margin-bottom: 18px;
+    }
+
+    .certificate_img {
+      margin: 30px auto 0;
+      max-width: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+      background: rgba(7, 11, 22, 0.9);
+      backdrop-filter: blur(8px);
+    }
+
+    .certificate_img img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      filter: saturate(1.08) contrast(1.05);
+      min-height: 280px;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: rgba(7, 11, 22, 0.94);
+      padding: 28px;
+      border-radius: 22px;
+      text-align: center;
+      transition: 0.3s ease;
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(124, 58, 237, 0.35);
+      box-shadow: 0 0 28px rgba(124, 58, 237, 0.18);
+    }
+
+    .skill-card i {
+      font-size: 38px;
+      color: #38bdf8;
+      margin-bottom: 16px;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 12px;
+      color: #f8fafc;
+    }
+
+    .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+    }
+
+    .project-card {
+      background: rgba(7, 11, 22, 0.92);
+      border-radius: 22px;
+      overflow: hidden;
+      transition: 0.4s ease;
+      border: 1px solid rgba(148, 163, 184, 0.08);
+    }
+
+    .project-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(124, 58, 237, 0.35);
+      box-shadow: 0 0 32px rgba(124, 58, 237, 0.2);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      overflow: hidden;
+    }
+
+    .project-img img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0.98;
+      display: block;
+    }
+
+    .project-content {
+      padding: 24px;
+    }
+
+    .project-content h3 {
+      margin-bottom: 12px;
+      color: #8b5cf6;
+    }
+
+    .project-content p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tags span {
+      padding: 8px 14px;
+      background: rgba(148, 163, 184, 0.08);
+      border-radius: 999px;
+      font-size: 14px;
+      color: #c7d2fe;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .socials a {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(7, 11, 22, 0.95);
+      transition: 0.3s ease;
+      text-decoration: none;
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      overflow: hidden;
+    }
+
+    .socials a img,
+    .socials a svg {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      display: block;
+      fill: currentColor;
+    }
+
+    .socials a i {
+      font-size: 26px;
+      color: #f8fafc;
+      display: block;
+      line-height: 1;
+    }
+
+    .socials a:hover {
+      transform: translateY(-5px);
+      background: #7c3aed;
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.25);
+    }
+
+    footer {
+      padding: 30px;
+      text-align: center;
+      color: #888;
+      border-top: 1px solid #222;
+    }
+
+    @media (max-width: 768px) {
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      nav ul {
+        gap: 15px;
+        font-size: 14px;
+      }
+
+      .hero-img img {
+        width: 280px;
+        height: 280px;
+      }
+      .skills {
+        grid-template-columns: repeat(2, minmax(180px, 1fr));
+      }    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <h2>Ambarish.</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>
+        Hello, I'm <span>Ambarish Shukla</span>
+      </h1>
+
+      <div class="typing"></div>
+
+      <p>
+        BCA student with hands-on experience in Full Stack Development using MERN Stack.
+        Skilled in building responsive web applications, REST APIs, JWT Authentication, MongoDB, React, Node.js, and Express.js.
+        Developed multiple projects including social networking, task management, music streaming, and quiz applications.
+      </p>
+
+      <div class="contact-info">
+        <span>📧 <a href="mailto:shuklaambarish254@gmail.com">shuklaambarish254@gmail.com</a> | 📱 9935996906</span>
+        <span>🔗 <a href="https://linkedin.com/in/ambarishh" target="_blank" rel="noopener noreferrer">linkedin.com/in/ambarishh</a></span>
+      </div>
+
+      <div class="btns">
+        <a href="#contact" class="btn primary">Get in Touch</a>
+        <a href="#projects" class="btn secondary">See Projects</a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <img src="shuklaji.jpeg" alt="Ambarish Shukla" />
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-content">
+      <p>
+        I am a motivated BCA student and MERN developer with a strong interest in building end-to-end web solutions.
+        My focus is creating responsive user experiences, secure backend services, and reusable APIs for real-world applications.
+      </p>
+      <p>
+        I enjoy working with JavaScript, MongoDB, React, Node.js, and Express.js to turn concepts into functional products.
+      </p>
+      <p>
+        I have experience developing social networking, task management, streaming, and quiz applications while applying modern development principles.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills">
+      <div class="skill-card">
+        <i class="fab fa-java"></i>
+        <h3>Languages</h3>
+        <p>Java, JavaScript, C, C++, SQL</p>
+      </div>
+      <div class="skill-card">
+        <i class="fab fa-react"></i>
+        <h3>Frontend</h3>
+        <p>HTML5, CSS3, React.js, Tailwind CSS</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-server"></i>
+        <h3>Backend</h3>
+        <p>Node.js, Express.js</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-database"></i>
+        <h3>Database</h3>
+        <p>MongoDB, SQLite, MySQL, MS SQL</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-tools"></i>
+        <h3>Tools</h3>
+        <p>Git, GitHub, VS Code, Postman</p>
+      </div>
+      <div class="skill-card">
+        <i class="fas fa-lightbulb"></i>
+        <h3>Concepts</h3>
+        <p>REST APIs, JWT Authentication, MVC Architecture</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="project-list">
+      <div class="project-card">
+        <div class="project-img">
+          <img src="spotify.png" alt="Spotify Clone" />
+        </div>
+        <div class="project-content">
+          <h3>Spotify Clone</h3>
+          <p>Built a music streaming web application using React, Node.js, Express, and MongoDB.</p>
+          <p>Implemented JWT Authentication, playlist management, search, likes, and custom audio player.</p>
+          <p>Used Tailwind CSS and React Router for modern UI and navigation.</p>
+          <div class="tags">
+            <span>React</span>
+            <span>Node.js</span>
+            <span>MongoDB</span>
+            <span>Tailwind</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="dev.png" alt="DevConnect" />
+        </div>
+        <div class="project-content">
+          <h3>DevConnect</h3>
+          <p>Developed a social networking platform for developers.</p>
+          <p>Implemented authentication, posts, comments, likes, notifications, and file uploads.</p>
+          <p>Built REST APIs using Node.js, Express.js, MongoDB, and JWT.</p>
+          <div class="tags">
+            <span>Social</span>
+            <span>MERN</span>
+            <span>JWT</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="task.png" alt="TaskFlow" />
+        </div>
+        <div class="project-content">
+          <h3>TaskFlow</h3>
+          <p>Developed a task management application with secure user authentication.</p>
+          <p>Built RESTful APIs following MVC architecture.</p>
+          <p>Integrated MongoDB and SQLite for data persistence.</p>
+          <div class="tags">
+            <span>Task Management</span>
+            <span>REST API</span>
+            <span>MongoDB</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-img">
+          <img src="quiz.png" alt="Quiz Application" />
+        </div>
+        <div class="project-content">
+          <h3>Quiz Application</h3>
+          <p>Created a full-stack quiz system with real-time scoring and user dashboards.</p>
+          <p>Implemented authentication and MongoDB database integration.</p>
+          <div class="tags">
+            <span>Quiz</span>
+            <span>Realtime</span>
+            <span>MongoDB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="education-content">
+      <h3 style="color:#00bfff; margin-bottom:14px;">Bachelor of Computer Applications (BCA)</h3>
+      <p>Mahatma Gandhi Kashi Vidyapith, Varanasi</p>
+      <p>2023 – 2026 | CGPA/Percentage: 73%</p>
+    </div>
+  </section>
+
+  <section id="certification">
+    <h2 class="section-title">Certification</h2>
+    <div class="certification-content">
+      <p>Generative AI Certification – Outskil</p>
+      <div class="certificate_img">
+        <img src="certificate.png" alt="Certificate" />
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact">
+      <p>📧 <a href="mailto:shuklaambarish254@gmail.com">shuklaambarish254@gmail.com</a>  | 📱 9935996906</p>
+      <p>🔗 <a href="https://linkedin.com/in/ambarishh" target="_blank" rel="noopener noreferrer">linkedin.com/in/ambarishh | </a> <a href="https://github.com/shuklaambarish254-max" target="_blank" rel="noopener noreferrer"> </a>github.com/shuklaambarish254-max</a></p>
+      <div class="socials">
+        <a href="https://linkedin.com/in/ambarishh" target="_blank" rel="noopener noreferrer">
+          <img src="linkedin.webp" alt="LinkedIn" />
+        </a>
+        <a href="mailto:shuklaambarish254@gmail.com">
+          <img src="gmail.jpeg" alt="Email" />
+        </a>
+        <a href="https://github.com/shuklaambarish254-max" target="_blank" rel="noopener noreferrer">
+          <img src="shuklaji.jpeg" alt="GitHub" />
+        </a>
+        <a href="#contact">
+          <img src="contact.webp" alt="Contact" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Ambarish Shukla. All Rights Reserved.
+  </footer>
+</body>
+</html>
